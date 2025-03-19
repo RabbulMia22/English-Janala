@@ -1,11 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"="width=device-width, initial-scale=1.0">
     <title>Assignment 04</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="/src/styles.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Hind+Siliguri:wght@300;400;500;600;700&family=Manrope:wght@200..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
-    <h1>hello</h1>
+    <header id="header" class="hidden">
+        <nav class="container mx-auto flex justify-between items-center py-6">
+            <div class=" flex items-center py-4">
+                <h2 class="font-bold text-xl ">English</h2>
+                <img src="assets/logo.png" alt="Logo picture">
+                <h2>জানালা</h2>
+            </div>
+            <div class="flex items-center space-x-6">
+                <button onclick="scrollToSection()"
+                    class="flex items-center gap-1 border-2 border-indigo-600 text-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-600 hover:text-white transition cursor-pointer">
+                    <i class="fa-duotone fa-solid fa-question font-bold"></i>
+                    <span class="font-bold">FAQ</span>
+                </button>
+                <button onclick="scrollToTop()"
+                    class="flex items-center gap-2 border-2 border-indigo-600 text-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-600 hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="font-bold">Learn</span>
+                </button>
+                <button
+                    class="flex items-center gap-1 border-2 border-indigo-600 text-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-600 hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket w-4"></i>
+                    <span class="font-bold">Logout</span>
+                </button>
+
+            </div>
+        </nav>
+    </header>
+    <main class="container mx-auto ">
+        <section class="flex justify-center gap-20 items-center" id="hero">
+            <div class="w-1/2">
+                <h1 class="text-4xl font-bold text-[#3D26C7]">
+                    English <span class="font-bold text-gray-800">is Easy!!</span>
+                </h1>
+
+                <p class="mt-4">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br> আপনার দক্ষতা
+                    বাড়াতে চান,
+                    আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+                <input type="text" placeholder="Name" id="nameInput"
+                    class="w-full px-4 py-3 mt-4 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[#3D26C7] focus:border-[#3D26C7] transition-all duration-300" />
+
+                <input type="password" placeholder="Enter Your Password" id="passInput"
+                    class="w-full px-4 py-3 border border-gray-300 mt-4 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-[#3D26C7] focus:border-[#3D26C7] transition-all duration-300" /><br>
+                <button
+                    class="bg-[#3D26C7] text-white px-6 py-3 mt-4 rounded-lg font-semibold shadow-md hover:bg-[#2C1A9C] transition-all duration-300 ease-in-out transform hover:scale-105 cursor-pointer"
+                    id="startBtn">
+                    Get Started
+                </button>
+            </div>
+            <div class="w-1/2">
+                <img class="w-[534px] " src="assets/hero-student.png" alt="">
+            </div>
+        </section>
+
+
+        <section class="mt-8  lernLesson" id="learn">
+            <div class=" gap-4 items-center justify-center mt-16">
+                <p class="text-center text-2xl font-bold"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+                </p>
+                <div id="allBtns" class="flex gap-4 items-center justify-center mt-8">
+
+                </div>
+
+            </div>
+            <div class="grid grid-cols-3 mt-8 gap-6" id="lesson">
+
+            </div>
+            <div id="noVocab">
+
+            </div>
+
+        </section>
+
+        <section class="hidden" id="middle">
+            <div class="text-center mt-16 bg-gray-100 text-gray-800 p-8 rounded-lg shadow-lg" id="noLesson">
+                <p class="text-sm">আপনি এখনো কোন Lesson Select করেন ন</p>
+                <br>
+                <h1 class="text-2xl">একটি Lesson Select করুন।</h1>
+            </div>
+            <div class="open-modal">
+                <!-- Open the modal using ID.showModal() method -->
+                <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+                <dialog id="word_details" class="modal modal-bottom sm:modal-middle">
+                    <div class="modal-box max-w-sm p-4">
+                        <div id="details-container">
+
+                        </div>
+                        <div class="modal-action">
+                            <form method="dialog">
+
+                                <button class="btn">Close</button>
+                            </form>
+                        </div>
+                    </div>
+                </dialog>
+            </div>
+        </section>
+        <section class="hidden mt-72" id="loadingIcon">
+            <div class="text-center">
+                <i class="fa fa-spinner fa-spin text-center"></i>
+            </div>
+        </section>
+
+        <section class="mt-36 hidden" id="FAQ">
+            <h1 class="text-2xl font-bold text-gray-800 text-center"><span class="text-[#00BCFF]">Frequently
+                </span>Asked Questions</h1>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300 mt-6">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">1. What is the different between var, let, and const?</div>
+                <div class="collapse-content text-sm">var is a scoped-finction (not block-scoped)
+                    let is a block-scoped
+                    const is a block-scoped and can't be reassigned</div>
+            </div>
+            </div>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300 mt-4">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">2. what is the different between map(), forecah() and
+                    filter()?</div>
+                <div class="collapse-content text-sm">
+                    map() returns a new array, 
+                    foreach() doesn't return anything,
+                    filter() returns a new array</div>
+            </div>
+            </div>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300 mt-4">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">3. What are arrow functions, and how are they difterent-from regular functions?</div>
+                <div class="collapse-content text-sm">
+                    Arrow functions are more concise than regular functions,
+                    Arrow functions do not have their own this,
+                    Arrow functions do not have arguments object</div>
+            </div>
+            </div>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300 mt-4">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">4. How do JavaScript Promises work?</div>
+                <div class="collapse-content text-sm">
+                    Promises are used to handle asynchronous operations in JavaScript,
+                    Promises are the preferred way to handle asynchronous code in JavaScript
+                    Promises are the preferred way to handle asynchronous code in JavaScript</div>
+            </div>
+            </div>
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300 mt-4">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title font-semibold">5. How does colsure work in JavaScript?</div>
+                <div class="collapse-content text-sm">
+                    A closure is the combination of a function bundled together (enclosed) with references to its
+                    surrounding state (the lexical environment)
+                    A closure gives you access to an outer function’s scope from an inner function
+                    A closure gives you access to an outer function’s scope from an inner function</div>
+            </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-gray-100 text-black mt-40">
+        <div class="container mx-auto py-6 flex justify-between items-center">
+            <div class="space-y-3">
+                <div class="flex items-center">
+                    <h2>English</h2>
+                    <img src="assets/logo.png" alt="Logo picture" class="w-10 h-10">
+                    <h2>জানালা</h2>
+                </div>
+                <div class="space-y-3">
+                    <p class="text-sm">ইংরেজি শিখুন সহজে</p>
+                    <p class="text-sm">Providing ED-Tech Applications since 2025</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <small class="block text-gray-500 mb-2">Follow us</small>
+                <div class="flex justify-center gap-4">
+                    <i class="fa-brands fa-facebook text-2xl text-blue-600 hover:text-blue-800 transition"></i>
+                    <i class="fa-brands fa-youtube text-2xl text-red-600 hover:text-red-800 transition"></i>
+                    <i class="fa-brands fa-instagram text-2xl text-pink-600 hover:text-pink-800 transition"></i>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <script src="index.js"></script>
 </body>
+
 </html>
